@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sulk Simulator ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0d0d0d,#1a1a1a);
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  width:90%;
+  max-width:720px;
+  text-align:center;
+  padding:40px;
+  z-index:5;
+}
+
+h1{ color:#ff4d6d; margin-bottom:10px; }
+p{ font-size:1.2rem; min-height:80px; }
+
+button{
+  background:#ff4d6d;
+  border:none;
+  color:white;
+  padding:12px 22px;
+  border-radius:25px;
+  margin:8px;
+  cursor:pointer;
+  transition:.25s;
+}
+button:hover{ transform:scale(1.1); }
+
+/* hearts */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+/* photo */
+img{
+  width:100%;
+  display:block;
+  border-radius:15px;
+  margin-top:15px;
+
+  /* Mobile-friendly sizing */
+  height: clamp(180px, 35vh, 320px);
+
+  /* Makes any photo shape look good */
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 480px){
+  .card{
+    padding: 22px 16px;
+  }
+  p{
+    font-size: 1.05rem;
+    min-height: 70px;
+  }
+  button{
+    padding: 12px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3">
+</audio>
+
+<div class="card">
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <img id="photo" style="display:none;">
+  <div id="buttons"></div>
+</div>
+
+<script>
+const NAME="Sukh";
+
+/* ======= ADD YOUR PHOTOS HERE ======= */
+const photos=[
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg",
+  "photo4.jpg"
+];
+/* =================================== */
+
+
+/* hearts animation */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},250);
+
+
+/* typewriter */
+function type(el,text){
+  el.innerHTML="";
+  let i=0;
+  let t=setInterval(()=>{
+    el.innerHTML+=text[i];
+    i++;
+    if(i>=text.length) clearInterval(t);
+  },18);
+}
+
+/* running no */
+function run(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+let step=0;
+
+const steps=[
+
+{
+title:`Welcome ${NAME} 😌`,
+text:`Loading Girlfriend Verification System...\n\nProve you're actually MY Sukh.`,
+buttons:[
+  {t:"It's me idiot 🙄", next:1},
+  {t:"Wrong person", roast:"Nice try FBI agent 😂"}
+]
+},
+
+{
+title:"Question 1",
+text:"Who yells at random drivers like they personally betrayed her ancestors?",
+buttons:[
+  {t:"Okay fine me 😭", next:2},
+  {t:"Not me", roast:"BIGGEST LIE EVER"}
+]
+},
+
+{
+title:"Question 2",
+text:"Who steals my hoodies and refuses to return them because 'they smell like you'?",
+buttons:[
+  {t:"Me 🥺", next:3},
+  {t:"Never", roast:"Cap detected"}
+]
+},
+
+{
+title:"Question 3 😈",
+text:"Who gets bothered just by hearing my voice and watching me exist?",
+buttons:[
+  {t:"Stop exposing me 😭", next:4},
+  {t:"Idk", roast:"Girl we both know"}
+]
+},
+
+{
+title:"Long Distance Mode 🌧️",
+text:"Remember coffee in the rain… road trips… airports… hugging like we’d never let go… yeah… that’s us.",
+photo:0,
+buttons:[
+  {t:"Continue", next:5}
+]
+},
+
+{
+title:"Spicy Mode Activated 🔥",
+text:"Also explain something… why do you look at me like that on video calls like you’re about to commit crimes?",
+buttons:[
+  {t:"Because you’re hot", next:6},
+  {t:"No reason 😏", next:6}
+]
+},
+
+{
+title:"Confession",
+text:`You distract me way too easily ${NAME}. Gym, work, life… one look from you and I'm done. Dangerous woman honestly.`,
+photo:1,
+buttons:[
+  {t:"Next", next:7}
+]
+},
+
+{
+title:"Final Boss Level ❤️",
+text:"Will you be my Valentine?",
+buttons:[
+  {t:"YES ❤️", next:8},
+  {t:"No", run:true}
+]
+},
+
+{
+title:"Too late 😌",
+text:`You're stuck with me forever ${NAME}. Teasing you. Annoying you. Loving you. Missing you. Choosing you every day.\n\nHappy Valentine's Day idiot ❤️`,
+photo:2,
+buttons:[]
+}
+
+];
+
+
+function render(i){
+  step=i;
+
+  const t=document.getElementById("title");
+  const txt=document.getElementById("text");
+  const btns=document.getElementById("buttons");
+  const img=document.getElementById("photo");
+
+  type(t,steps[i].title);
+  type(txt,steps[i].text);
+
+  btns.innerHTML="";
+
+  if(steps[i].photo!==undefined){
+    img.src=photos[steps[i].photo];
+    img.style.display="block";
+  }else{
+    img.style.display="none";
+  }
+
+  steps[i].buttons.forEach(b=>{
+    const btn=document.createElement("button");
+    btn.innerText=b.t;
+
+    if(b.run) btn.onmouseover=()=>run(btn);
+
+    btn.onclick=()=>{
+      if(b.roast) alert(b.roast);
+      if(b.next!==undefined) render(b.next);
+    };
+
+    btns.appendChild(btn);
+  });
+}
+
+render(0);
+</script>
+
+</body>
+</html>
